@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brini Saber | Global Culinary & Hospitality Consulting — Tunis & Worldwide</title>
+  <meta name="description" content="Executive Culinary & Hospitality Consulting by Chef Brini Saber. Headquartered in Tunis, Tunisia and operating across Europe, the Middle East, and Africa. www.brinisaber.co.uk" />
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            limestone: '#FAF7F2',
+            ivory: '#FFFFFF',
+            travertine: '#F2ECE1',
+            sand: '#E4DDD0',
+            mednavy: '#10253A',
+            slateolive: '#4A5562',
+            azure: '#0E5A8A',
+            cerulean: '#1B74A8',
+            terracotta: '#C26D3D',
+            ochre: '#B8893A',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'mediterranean': '0 24px 60px -15px rgba(16, 37, 58, 0.12)',
+            'azure-glow': '0 10px 30px -5px rgba(14, 90, 138, 0.25)',
+            'card-soft': '0 12px 32px -8px rgba(16, 37, 58, 0.08)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Sun-Drenched Mediterranean Aesthetic & Custom Utilities */
+    body {
+      background-color: #FAF7F2;
+      color: #10253A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Delicate Mediterranean Borders & Accents */
+    .sand-border {
+      border-color: #E4DDD0;
+    }
+    .azure-border-subtle {
+      border-color: rgba(14, 90, 138, 0.22);
+    }
+    .terracotta-border-subtle {
+      border-color: rgba(194, 109, 61, 0.28);
+    }
+
+    .text-med-gradient {
+      background: linear-gradient(135deg, #0E5A8A 0%, #1B74A8 55%, #C26D3D 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle ceramic tile geometric watermark pattern */
+    .ceramic-pattern {
+      background-image: radial-gradient(rgba(14, 90, 138, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Smooth Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animated Map Flight Arcs */
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -48;
+      }
+    }
+    .flight-arc {
+      stroke-dasharray: 6 6;
+      animation: dashFlow 2.6s linear infinite;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.85;
+      }
+      100% {
+        transform: scale(2.3);
+        opacity: 0;
+      }
+    }
+    .tunis-pulse {
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: pulseRing 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C4B9A6;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0E5A8A;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-azure selection:text-white">
+
+  <!-- ==================== TOAST / NOTIFICATION BANNER ==================== -->
+  <div id="toast-banner" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-ivory border border-azure/30 text-mednavy px-5 py-3.5 rounded-xl shadow-mediterranean flex items-center gap-3 max-w-sm">
+      <span class="w-2.5 h-2.5 rounded-full bg-azure shrink-0"></span>
+      <p id="toast-message" class="text-xs sm:text-sm font-medium tracking-wide text-mednavy">Copied to clipboard</p>
+    </div>
+  </div>
+
+  <!-- ==================== 1. HEADER & NAVIGATION ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-limestone/90 backdrop-blur-md border-b sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 sm:h-24 flex items-center justify-between">
+      
+      <!-- Brand Logo Crest (Matches User's Calligraphic 'bs' Monogram Logo) -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none" aria-label="Brini Saber Consulting Home">
+        <div class="w-36 sm:w-44 h-14 sm:h-16 flex items-center justify-center transition-transform duration-300 group-hover:scale-[1.03]">
+          <svg viewBox="0 0 360 175" class="w-full h-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Concentric Lower Inner Arc Path (Center 180,83; Radius 52) -->
+              <path id="nav-crest-arc" d="M 129 94 A 52 52 0 0 0 231 94" />
+            </defs>
+            <!-- Top Double Arcs -->
+            <path d="M 118 68 A 66 66 0 0 1 242 68" stroke="#10253A" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M 123 68 A 61 61 0 0 1 237 68" stroke="#0E5A8A" stroke-width="1.15" stroke-linecap="round"/>
+            <!-- Bottom Double Arcs -->
+            <path d="M 118 98 A 66 66 0 0 0 242 98" stroke="#10253A" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M 123 98 A 61 61 0 0 0 237 98" stroke="#0E5A8A" stroke-width="1.15" stroke-linecap="round"/>
+
+            <!-- Left Horizontal Calligraphic Flourish -->
+            <path d="M 22 87 C 20 82, 34 79, 64 83 C 96 87, 124 89, 152 81" stroke="#10253A" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Right Horizontal Calligraphic Flourish -->
+            <path d="M 205 85 C 228 76, 260 80, 294 84 C 322 87, 338 84, 336 78" stroke="#10253A" stroke-width="2.2" stroke-linecap="round"/>
+
+            <!-- Calligraphic Script 'b' -->
+            <path d="M 152 81 C 166 71, 187 43, 185 27 C 184 19, 174 21, 168 35 C 160 54, 150 86, 153 102 C 155 111, 166 111, 173 101 C 179 92, 178 78, 169 78 C 162 78, 158 87, 165 93 C 172 98, 184 93, 193 82" stroke="#10253A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Calligraphic Script 's' -->
+            <path d="M 193 82 C 199 75, 203 69, 200 66 C 197 64, 191 69, 193 77 C 195 86, 204 96, 202 108 C 200 118, 188 122, 182 116 C 178 111, 184 102, 194 94 C 199 90, 203 87, 206 85" stroke="#10253A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Curved Circular Typography Inside Lower Inner Arc -->
+            <text fill="#0E5A8A" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="700" letter-spacing="3.2">
+              <textPath href="#nav-crest-arc" startOffset="50%" text-anchor="middle">CONSULTING</textPath>
+            </text>
+          </svg>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-8 text-xs uppercase tracking-[0.2em] font-semibold text-mednavy/80">
+        <a href="#about" class="hover:text-azure transition-colors py-2" data-i18n="nav_about">Philosophy</a>
+        <a href="#services" class="hover:text-azure transition-colors py-2" data-i18n="nav_services">Advisory Pillars</a>
+        <a href="#gallery" class="hover:text-azure transition-colors py-2" data-i18n="nav_gallery">Culinary Portfolio</a>
+        <a href="#global-reach" class="hover:text-azure transition-colors py-2" data-i18n="nav_global">Global Reach</a>
+      </nav>
+
+      <!-- Right Controls: Language Switcher + CTA + Mobile Menu -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <!-- Bilingual Toggle (EN / FR) -->
+        <div class="flex items-center rounded-full border sand-border bg-ivory p-1 text-[11px] font-semibold tracking-wider shadow-sm" role="group" aria-label="Language Switcher">
+          <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-full bg-azure text-white transition-all">EN</button>
+          <button type="button" id="lang-fr" onclick="setLanguage('fr')" class="px-2.5 py-1 rounded-full text-slateolive hover:text-mednavy transition-all">FR</button>
+        </div>
+
+        <!-- Primary Consultation CTA -->
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-mednavy hover:bg-azure text-white text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-300 shadow-card-soft">
+          <span data-i18n="nav_cta">Book Consultation</span>
+        </a>
+
+        <!-- Mobile Hamburger Button -->
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border sand-border bg-ivory text-mednavy hover:text-azure transition-colors" aria-label="Open Navigation Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path id="menu-icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
+            <path id="menu-icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-b sand-border px-6 pt-4 pb-8 space-y-4 shadow-mediterranean">
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-sm uppercase tracking-[0.2em] font-semibold text-mednavy hover:text-azure" data-i18n="nav_about">Philosophy</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-2 text-sm uppercase tracking-[0.2em] font-semibold text-mednavy hover:text-azure" data-i18n="nav_services">Advisory Pillars</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2 text-sm uppercase tracking-[0.2em] font-semibold text-mednavy hover:text-azure" data-i18n="nav_gallery">Culinary Portfolio</a>
+      <a href="#global-reach" onclick="toggleMobileMenu()" class="block py-2 text-sm uppercase tracking-[0.2em] font-semibold text-mednavy hover:text-azure" data-i18n="nav_global">Global Reach</a>
+      <div class="pt-3 border-t sand-border">
+        <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-center py-3 rounded-full bg-azure text-white text-xs uppercase tracking-[0.2em] font-semibold" data-i18n="nav_cta">
+          Book Consultation
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="top" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-limestone">
+    <!-- Bright Sunlit Mediterranean Culinary Backdrop -->
+    <div class="absolute inset-0 z-0">
+      <img
+        src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=2200&q=85"
+        alt="Sunlit Mediterranean Fine Dining Gastronomy"
+        class="w-full h-full object-cover object-center opacity-35 scale-105"
+        onerror="this.style.display='none'"
+      />
+      <!-- Sun-drenched Limestone & Coastal Ivory Gradient Overlays -->
+      <div class="absolute inset-0 bg-gradient-to-r from-limestone via-limestone/90 to-limestone/45"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-limestone via-transparent to-limestone/70"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-8 space-y-7">
+          <!-- Location & Domain Eyebrow -->
+          <div class="inline-flex flex-wrap items-center gap-2.5 px-4 py-1.5 rounded-full border azure-border-subtle bg-ivory/90 backdrop-blur-md shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs uppercase tracking-[0.22em] text-azure font-semibold" data-i18n="hero_eyebrow">
+              Headquartered in Tunis, Tunisia • Operating Worldwide
+            </span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-semibold leading-[1.06] tracking-tight text-mednavy" data-i18n="hero_title">
+            Executive Culinary &amp; <span class="italic font-normal text-med-gradient">Hospitality</span> Consulting
+          </h1>
+
+          <!-- Value Proposition Subheadline -->
+          <p class="text-base sm:text-lg lg:text-xl text-slateolive font-normal max-w-2xl leading-relaxed" data-i18n="hero_subtitle">
+            Partnering with luxury hotels, restaurant groups, and visionary investors across Europe, the Middle East, and Africa to engineer profitable dining concepts, Michelin-caliber menus, and turnkey kitchen operations.
+          </p>
+
+          <!-- Primary & Secondary CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#contact" class="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-azure hover:bg-mednavy text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold transition-all duration-300 shadow-azure-glow">
+              <span data-i18n="hero_cta_primary">Schedule an Executive Consultation</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+              </svg>
+            </a>
+
+            <a href="#services" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border sand-border bg-ivory/90 hover:border-azure hover:text-azure text-mednavy text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold transition-all duration-300 shadow-sm">
+              <span data-i18n="hero_cta_secondary">Explore Advisory Pillars</span>
+            </a>
+          </div>
+
+          <!-- Official Domain & Direct Credential Strip -->
+          <div class="pt-6 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-slateolive border-t sand-border">
+            <div class="flex items-center gap-2">
+              <span class="text-azure font-semibold uppercase tracking-widest">Official Portal:</span>
+              <span class="text-mednavy font-semibold tracking-wider">www.brinisaber.co.uk</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-terracotta font-semibold uppercase tracking-widest">Direct Line:</span>
+              <a href="tel:+21698403767" class="text-mednavy font-semibold hover:text-azure transition-colors">+216 98 403 767</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Executive Signature Crest Card -->
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="w-full max-w-sm rounded-3xl bg-ivory/95 backdrop-blur-xl border sand-border p-8 shadow-mediterranean text-center space-y-6 relative overflow-hidden">
+            <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-azure via-cerulean to-terracotta"></div>
+            
+            <!-- Monogram Emblem -->
+            <div class="w-56 h-28 mx-auto flex items-center justify-center">
+              <svg viewBox="0 0 360 175" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Concentric Lower Inner Arc Path (Center 180,83; Radius 52) -->
+                  <path id="hero-crest-arc" d="M 129 94 A 52 52 0 0 0 231 94" />
+                </defs>
+                <path d="M 118 68 A 66 66 0 0 1 242 68" stroke="#10253A" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 123 68 A 61 61 0 0 1 237 68" stroke="#0E5A8A" stroke-width="1.15" stroke-linecap="round"/>
+                <path d="M 118 98 A 66 66 0 0 0 242 98" stroke="#10253A" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M 123 98 A 61 61 0 0 0 237 98" stroke="#0E5A8A" stroke-width="1.15" stroke-linecap="round"/>
+                <path d="M 22 87 C 20 82, 34 79, 64 83 C 96 87, 124 89, 152 81" stroke="#10253A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M 205 85 C 228 76, 260 80, 294 84 C 322 87, 338 84, 336 78" stroke="#10253A" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M 152 81 C 166 71, 187 43, 185 27 C 184 19, 174 21, 168 35 C 160 54, 150 86, 153 102 C 155 111, 166 111, 173 101 C 179 92, 178 78, 169 78 C 162 78, 158 87, 165 93 C 172 98, 184 93, 193 82" stroke="#10253A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M 193 82 C 199 75, 203 69, 200 66 C 197 64, 191 69, 193 77 C 195 86, 204 96, 202 108 C 200 118, 188 122, 182 116 C 178 111, 184 102, 194 94 C 199 90, 203 87, 206 85" stroke="#10253A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <text fill="#0E5A8A" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="700" letter-spacing="3.2">
+                  <textPath href="#hero-crest-arc" startOffset="50%" text-anchor="middle">CONSULTING</textPath>
+                </text>
+              </svg>
+            </div>
+
+            <div class="space-y-2">
+              <p class="font-serif text-2xl text-mednavy font-semibold tracking-wide">Chef Brini Saber</p>
+              <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-semibold" data-i18n="crest_role">Founder &amp; Principal Culinary Consultant</p>
+            </div>
+
+            <div class="pt-4 border-t sand-border grid grid-cols-3 gap-2 text-center">
+              <div>
+                <p class="font-serif text-2xl font-bold text-azure">14+</p>
+                <p class="text-[10px] uppercase tracking-wider text-slateolive font-medium" data-i18n="stat_years">Years Exp.</p>
+              </div>
+              <div class="border-x sand-border">
+                <p class="font-serif text-2xl font-bold text-terracotta">3</p>
+                <p class="text-[10px] uppercase tracking-wider text-slateolive font-medium" data-i18n="stat_regions">Continents</p>
+              </div>
+              <div>
+                <p class="font-serif text-2xl font-bold text-azure">5★</p>
+                <p class="text-[10px] uppercase tracking-wider text-slateolive font-medium" data-i18n="stat_standards">Standards</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. EXECUTIVE PROFILE & PHILOSOPHY ==================== -->
+  <section id="about" class="py-24 sm:py-32 bg-travertine text-mednavy relative border-t sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        
+        <!-- Left: Culinary Atelier Imagery -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative rounded-3xl overflow-hidden border sand-border shadow-mediterranean aspect-[4/5] bg-ivory">
+            <img
+              src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1200&q=85"
+              alt="Chef Brini Saber Executive Culinary Direction"
+              class="w-full h-full object-cover object-center"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-mednavy/85 via-mednavy/20 to-transparent"></div>
+            <div class="absolute bottom-6 left-6 right-6 p-5 rounded-2xl bg-ivory/95 backdrop-blur-md border sand-border shadow-lg">
+              <p class="font-serif italic text-lg sm:text-xl text-mednavy leading-snug" data-i18n="about_quote">
+                “True culinary luxury balances Mediterranean soul and gastronomic artistry with disciplined P&amp;L engineering.”
+              </p>
+              <p class="mt-2 text-xs uppercase tracking-[0.22em] text-azure font-semibold">— Chef Brini Saber, Tunis</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Executive Biography & Bilingual Pedigree -->
+        <div class="lg:col-span-7 space-y-7 reveal">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-10 bg-terracotta"></span>
+            <span class="text-xs uppercase tracking-[0.28em] text-terracotta font-semibold" data-i18n="about_eyebrow">Executive Profile &amp; Philosophy</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] text-mednavy" data-i18n="about_title">
+            Anchored in the Mediterranean. Deployed Across the Globe.
+          </h2>
+
+          <p class="text-base sm:text-lg text-slateolive leading-relaxed font-normal" data-i18n="about_p1">
+            With over 14 years of international culinary leadership spanning luxury five-star hotels, premier dining concepts, aviation catering, and high-volume hospitality groups, <strong class="text-mednavy font-semibold">Chef Brini Saber</strong> bridges classical French and Italian gastronomic mastery with modern commercial hospitality strategy.
+          </p>
+
+          <p class="text-base sm:text-lg text-slateolive leading-relaxed font-normal" data-i18n="about_p2">
+            Operating from <strong class="text-mednavy font-semibold">Tunis, Tunisia</strong> through <strong class="text-azure font-semibold">www.brinisaber.co.uk</strong>, our consultancy provides agile, high-impact advisory—on-site or remotely—helping restaurant owners, hoteliers, and F&amp;B investors launch standout venues, optimize food cost percentages, implement strict HACCP protocols, and elevate brigade performance.
+          </p>
+
+          <!-- Core Competencies Pillars Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4">
+            <div class="p-5 rounded-2xl bg-ivory border sand-border shadow-card-soft hover:border-azure transition-colors">
+              <p class="text-xs uppercase tracking-[0.2em] text-azure font-bold mb-1.5">Culinary Signatures</p>
+              <p class="text-sm text-slateolive leading-relaxed">French Haute Cuisine, Artisanal Italian, Steakhouse &amp; Dry-Aging, Mediterranean Seafood, Luxury Pastry.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ivory border sand-border shadow-card-soft hover:border-terracotta transition-colors">
+              <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold mb-1.5">Operational Excellence</p>
+              <p class="text-sm text-slateolive leading-relaxed">Menu Engineering, Food Cost &amp; Yield Control, Kitchen Ergonomics, ISO 22000 &amp; HACCP Compliance.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ivory border sand-border shadow-card-soft hover:border-terracotta transition-colors">
+              <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold mb-1.5">Multilingual Leadership</p>
+              <p class="text-sm text-slateolive leading-relaxed">Fluent direction in English, French, Arabic, and Italian for seamless multicultural brigade training.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-ivory border sand-border shadow-card-soft hover:border-azure transition-colors">
+              <p class="text-xs uppercase tracking-[0.2em] text-azure font-bold mb-1.5">Global Mobility</p>
+              <p class="text-sm text-slateolive leading-relaxed">Rapid deployment from Tunis to London, Paris, Dubai, Riyadh, Doha, Kuwait, and North Africa.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CONSULTING SERVICES (INTERACTIVE TABS) ==================== -->
+  <section id="services" class="py-24 sm:py-32 bg-limestone text-mednavy relative border-t sand-border ceramic-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      
+      <!-- Section Header -->
+      <div class="max-w-3xl space-y-4 mb-16 reveal">
+        <div class="flex items-center gap-3">
+          <span class="h-px w-10 bg-azure"></span>
+          <span class="text-xs uppercase tracking-[0.28em] text-azure font-semibold" data-i18n="srv_eyebrow">Advisory &amp; Turnkey Solutions</span>
+        </div>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-mednavy" data-i18n="srv_title">
+          Four Pillars of Culinary &amp; Operational Mastery
+        </h2>
+        <p class="text-slateolive text-base sm:text-lg font-normal" data-i18n="srv_subtitle">
+          Select an advisory pillar below to inspect our deliverables, commercial KPIs, and execution methodology.
+        </p>
+      </div>
+
+      <!-- Interactive Pillar Selector Tabs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-10 reveal" id="pillar-tabs">
+        <button type="button" onclick="selectPillar(0)" data-pillar="0" class="pillar-tab text-left p-5 rounded-2xl border border-azure bg-ivory shadow-card-soft transition-all">
+          <span class="text-xs uppercase tracking-[0.22em] text-azure font-bold block mb-1">01 / Gastronomy</span>
+          <span class="font-serif text-xl sm:text-2xl text-mednavy font-semibold block">Concept Creation &amp; Menu R&amp;D</span>
+        </button>
+
+        <button type="button" onclick="selectPillar(1)" data-pillar="1" class="pillar-tab text-left p-5 rounded-2xl border sand-border bg-ivory/60 hover:bg-ivory transition-all">
+          <span class="text-xs uppercase tracking-[0.22em] text-slateolive font-bold block mb-1">02 / Profitability</span>
+          <span class="font-serif text-xl sm:text-2xl text-mednavy/75 font-semibold block">Kitchen Operations &amp; P&amp;L</span>
+        </button>
+
+        <button type="button" onclick="selectPillar(2)" data-pillar="2" class="pillar-tab text-left p-5 rounded-2xl border sand-border bg-ivory/60 hover:bg-ivory transition-all">
+          <span class="text-xs uppercase tracking-[0.22em] text-slateolive font-bold block mb-1">03 / Launch</span>
+          <span class="font-serif text-xl sm:text-2xl text-mednavy/75 font-semibold block">Pre-Opening &amp; Turnkey Launch</span>
+        </button>
+
+        <button type="button" onclick="selectPillar(3)" data-pillar="3" class="pillar-tab text-left p-5 rounded-2xl border sand-border bg-ivory/60 hover:bg-ivory transition-all">
+          <span class="text-xs uppercase tracking-[0.22em] text-slateolive font-bold block mb-1">04 / Scale &amp; Safety</span>
+          <span class="font-serif text-xl sm:text-2xl text-mednavy/75 font-semibold block">High-Volume &amp; Aviation Catering</span>
+        </button>
+      </div>
+
+      <!-- Active Pillar Detail Panel -->
+      <div id="pillar-detail-card" class="rounded-3xl bg-ivory border sand-border overflow-hidden shadow-mediterranean reveal">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Left Details -->
+          <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-between space-y-8">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-azure/10 border border-azure/25 text-azure text-xs uppercase tracking-[0.2em] font-semibold">
+                <span id="pillar-badge">Bespoke Gastronomic Identity</span>
+              </div>
+              <h3 id="pillar-heading" class="font-serif text-3xl sm:text-4xl text-mednavy font-semibold">
+                Concept Creation &amp; Menu Engineering
+              </h3>
+              <p id="pillar-desc" class="text-slateolive text-base leading-relaxed">
+                From Michelin-inspired fine dining rooms to contemporary bistros and luxury hotel lounges, we craft distinctive culinary identities backed by exact recipe costing, standardized plating bibles, and seasonal supplier sourcing.
+              </p>
+            </div>
+
+            <!-- Key Deliverables List -->
+            <div class="space-y-3">
+              <p class="text-xs uppercase tracking-[0.22em] text-terracotta font-bold">Core Deliverables</p>
+              <ul id="pillar-deliverables" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-mednavy font-medium">
+                <li class="flex items-start gap-2.5"><span class="text-azure font-bold mt-0.5">✦</span><span>Bespoke À La Carte &amp; Tasting Menu R&amp;D</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-azure font-bold mt-0.5">✦</span><span>Gram-Accurate Recipe Cards &amp; Costing</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-azure font-bold mt-0.5">✦</span><span>Visual Plating &amp; Presentation Manuals</span></li>
+                <li class="flex items-start gap-2.5"><span class="text-azure font-bold mt-0.5">✦</span><span>Allergen Matrix &amp; Nutritional Profiling</span></li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t sand-border flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <span class="text-xs uppercase tracking-widest text-slateolive block">Target Impact</span>
+                <span id="pillar-kpi" class="font-serif text-xl text-azure font-semibold">18%–26% Optimized Food Cost Target</span>
+              </div>
+              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-mednavy hover:bg-azure text-white text-xs uppercase tracking-[0.18em] font-semibold transition-all">
+                <span>Request Proposal</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual -->
+          <div class="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] bg-travertine">
+            <img
+              id="pillar-image"
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85"
+              alt="Consulting Pillar Visual"
+              class="w-full h-full object-cover object-center transition-opacity duration-500"
+              onerror="this.style.display='none'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ivory via-transparent to-transparent lg:bg-gradient-to-r lg:from-ivory lg:via-transparent lg:to-transparent"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. CULINARY SHOWCASE GALLERY ==================== -->
+  <section id="gallery" class="py-24 sm:py-32 bg-travertine text-mednavy relative border-t sand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      
+      <!-- Header & Category Filter -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 reveal">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <span class="h-px w-10 bg-terracotta"></span>
+            <span class="text-xs uppercase tracking-[0.28em] text-terracotta font-semibold" data-i18n="gal_eyebrow">Signature Culinary Portfolio</span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.1] text-mednavy" data-i18n="gal_title">
+            Haute Cuisine &amp; Menu Engineering
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap gap-2.5" id="gallery-filters">
+          <button type="button" onclick="filterGallery('all')" data-filter="all" class="gallery-filter-btn px-4 py-2 rounded-full bg-azure text-white text-xs font-semibold uppercase tracking-[0.16em] transition-all shadow-sm">
+            All Creations
+          </button>
+          <button type="button" onclick="filterGallery('french')" data-filter="french" class="gallery-filter-btn px-4 py-2 rounded-full border sand-border bg-ivory text-mednavy/80 hover:border-azure hover:text-azure text-xs font-semibold uppercase tracking-[0.16em] transition-all">
+            French Haute Cuisine
+          </button>
+          <button type="button" onclick="filterGallery('italian')" data-filter="italian" class="gallery-filter-btn px-4 py-2 rounded-full border sand-border bg-ivory text-mednavy/80 hover:border-azure hover:text-azure text-xs font-semibold uppercase tracking-[0.16em] transition-all">
+            Artisanal Italian
+          </button>
+          <button type="button" onclick="filterGallery('steakhouse')" data-filter="steakhouse" class="gallery-filter-btn px-4 py-2 rounded-full border sand-border bg-ivory text-mednavy/80 hover:border-azure hover:text-azure text-xs font-semibold uppercase tracking-[0.16em] transition-all">
+            Steakhouse &amp; Grill
+          </button>
+          <button type="button" onclick="filterGallery('pastry')" data-filter="pastry" class="gallery-filter-btn px-4 py-2 rounded-full border sand-border bg-ivory text-mednavy/80 hover:border-azure hover:text-azure text-xs font-semibold uppercase tracking-[0.16em] transition-all">
+            Pastry &amp; Plating
+          </button>
+        </div>
+      </div>
+
+      <!-- Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7" id="gallery-grid">
+        
+        <!-- Item 1: French Haute Cuisine -->
+        <article data-category="french" class="gallery-card group relative rounded-3xl overflow-hidden bg-ivory border sand-border aspect-[4/5] shadow-mediterranean">
+          <img
+            src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1000&q=85"
+            alt="Pan-Seared Mediterranean Sea Bass & Saffron Emulsion"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mednavy via-mednavy/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-md border sand-border text-azure text-[10px] font-bold uppercase tracking-[0.2em]">French Haute Cuisine</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <h3 class="font-serif text-2xl text-white font-semibold mb-2">Mediterranean Sea Bass &amp; Saffron Velouté</h3>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed mb-3">
+              <strong>Culinary Engineering:</strong> Sous-vide temperature precision paired with zero-waste fish fumet reduction, achieving a 24% food cost and 90-second pass plating time.
+            </p>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold pt-3 border-t border-white/20">
+              <span>Pass Time: 90s</span>
+              <span>Target Margin: 76%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 2: Artisanal Italian -->
+        <article data-category="italian" class="gallery-card group relative rounded-3xl overflow-hidden bg-ivory border sand-border aspect-[4/5] shadow-mediterranean">
+          <img
+            src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1000&q=85"
+            alt="Handcrafted Truffle Tagliolini & Aged Parmigiano"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mednavy via-mednavy/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-md border sand-border text-azure text-[10px] font-bold uppercase tracking-[0.2em]">Artisanal Italian</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <h3 class="font-serif text-2xl text-white font-semibold mb-2">36-Yolk Handcrafted Truffle Tagliolini</h3>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed mb-3">
+              <strong>Culinary Engineering:</strong> In-house extruded pasta program engineered to eliminate third-party markups while elevating guest perceived value in luxury GCC &amp; European dining rooms.
+            </p>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold pt-3 border-t border-white/20">
+              <span>In-House Prep</span>
+              <span>High-Margin Star</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 3: Steakhouse & Grill -->
+        <article data-category="steakhouse" class="gallery-card group relative rounded-3xl overflow-hidden bg-ivory border sand-border aspect-[4/5] shadow-mediterranean">
+          <img
+            src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=85"
+            alt="Dry-Aged Wagyu Ribeye & Black Garlic Jus"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mednavy via-mednavy/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-md border sand-border text-terracotta text-[10px] font-bold uppercase tracking-[0.2em]">Steakhouse &amp; Grill</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <h3 class="font-serif text-2xl text-white font-semibold mb-2">Dry-Aged Prime Ribeye &amp; Bone Marrow Jus</h3>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed mb-3">
+              <strong>Culinary Engineering:</strong> Full primal butcher yield program utilizing trimmings for signature jus, burgers, and tartare—recovering 14% in protein variance across high-volume grill stations.
+            </p>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold pt-3 border-t border-white/20">
+              <span>100% Yield Utilization</span>
+              <span>Josper / Wood-Fire</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 4: Pastry & Plating -->
+        <article data-category="pastry" class="gallery-card group relative rounded-3xl overflow-hidden bg-ivory border sand-border aspect-[4/5] shadow-mediterranean">
+          <img
+            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1000&q=85"
+            alt="Valrhona Dark Chocolate Sphere & Gold Leaf"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mednavy via-mednavy/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-md border sand-border text-terracotta text-[10px] font-bold uppercase tracking-[0.2em]">Pastry &amp; Plating</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <h3 class="font-serif text-2xl text-white font-semibold mb-2">70% Guanaja Chocolate &amp; Roasted Hazelnut</h3>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed mb-3">
+              <strong>Culinary Engineering:</strong> Batch-tempered chocolate components engineered for rapid assembly during peak 250-cover dinner services without sacrificing architectural precision.
+            </p>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold pt-3 border-t border-white/20">
+              <span>250-Cover Scalability</span>
+              <span>Food Cost: 18%</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 5: French Haute Cuisine -->
+        <article data-category="french" class="gallery-card group relative rounded-3xl overflow-hidden bg-ivory border sand-border aspect-[4/5] shadow-mediterranean">
+          <img
+            src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1000&q=85"
+            alt="Hokkaido Scallops & Cauliflower Silk"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mednavy via-mednavy/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-md border sand-border text-azure text-[10px] font-bold uppercase tracking-[0.2em]">French Haute Cuisine</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <h3 class="font-serif text-2xl text-white font-semibold mb-2">Caramelized Scallops &amp; Caviar Beurre Blanc</h3>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed mb-3">
+              <strong>Culinary Engineering:</strong> High-ticket appetizer designed to lift average check size by 18% while maintaining strict cold-chain HACCP traceability from supplier to plate.
+            </p>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold pt-3 border-t border-white/20">
+              <span>+18% Avg Check Lift</span>
+              <span>HACCP Traceable</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Item 6: Artisanal Italian -->
+        <article data-category="italian" class="gallery-card group relative rounded-3xl overflow-hidden bg-ivory border sand-border aspect-[4/5] shadow-mediterranean">
+          <img
+            src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=85"
+            alt="Acquerello Carnaroli Risotto & Langoustine"
+            class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-110"
+            onerror="this.style.display='none'"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-mednavy via-mednavy/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity"></div>
+          <div class="absolute top-4 left-4">
+            <span class="px-3.5 py-1 rounded-full bg-ivory/95 backdrop-blur-md border sand-border text-azure text-[10px] font-bold uppercase tracking-[0.2em]">Artisanal Italian</span>
+          </div>
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-7 transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+            <h3 class="font-serif text-2xl text-white font-semibold mb-2">Aged Carnaroli Risotto &amp; Langoustine Tartare</h3>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed mb-3">
+              <strong>Culinary Engineering:</strong> Two-stage par-cooking SOP enabling à-la-minute creamy mantecatura in 6 minutes during peak dining room turns.
+            </p>
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-amber-200 font-semibold pt-3 border-t border-white/20">
+              <span>6-Min À La Minute</span>
+              <span>Zero Grain Waste</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. GLOBAL REACH & TUNISIA HQ ==================== -->
+  <section id="global-reach" class="py-24 sm:py-32 bg-limestone text-mednavy relative border-t sand-border overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Description -->
+        <div class="lg:col-span-5 space-y-6 reveal">
+          <div class="flex items-center gap-3">
+            <span class="h-px w-10 bg-azure"></span>
+            <span class="text-xs uppercase tracking-[0.28em] text-azure font-semibold" data-i18n="glob_eyebrow">Strategic Crossroads</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-[1.1] text-mednavy" data-i18n="glob_title">
+            Based in Tunis, Serving the World
+          </h2>
+
+          <p class="text-slateolive text-base leading-relaxed" data-i18n="glob_desc">
+            Positioned at the Mediterranean gateway between Europe, Africa, and the Arabian Gulf, <strong class="text-mednavy font-semibold">Brini Saber Consulting</strong> offers direct flight access within 2 to 5 hours to major hospitality capitals—paired with structured remote advisory for global clients.
+          </p>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-ivory border sand-border shadow-card-soft">
+              <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold mb-1">Middle East &amp; GCC Corridors</p>
+              <p class="text-sm text-mednavy/85 font-medium">Riyadh • Jeddah • Dubai • Abu Dhabi • Doha • Kuwait City • Manama</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-ivory border sand-border shadow-card-soft">
+              <p class="text-xs uppercase tracking-[0.2em] text-azure font-bold mb-1">European &amp; UK Corridors</p>
+              <p class="text-sm text-mednavy/85 font-medium">London (www.brinisaber.co.uk) • Paris • Geneva • Milan • Côte d'Azur</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-ivory border sand-border shadow-card-soft">
+              <p class="text-xs uppercase tracking-[0.2em] text-ochre font-bold mb-1">North &amp; West Africa Corridors</p>
+              <p class="text-sm text-mednavy/85 font-medium">Tunis (Global HQ) • Casablanca • Marrakech • Cairo • Abidjan</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Stylized Mediterranean Sea & Deployment Vector Map -->
+        <div class="lg:col-span-7 reveal">
+          <div class="relative rounded-3xl bg-ivory border sand-border p-6 sm:p-8 shadow-mediterranean">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs uppercase tracking-[0.22em] text-azure font-bold">Global Deployment Network</span>
+              <span class="text-xs text-slateolive font-medium">Origin: Tunis-Carthage (TUN)</span>
+            </div>
+
+            <!-- Vector World Corridor SVG (Sunlit Sea Blue & Warm Limestone Landmasses) -->
+            <div class="w-full aspect-[16/10] rounded-2xl bg-[#EBF3F9] border border-azure/20 relative overflow-hidden flex items-center justify-center">
+              <svg viewBox="0 0 800 480" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Latitude / Longitude Grid -->
+                <g stroke="#0E5A8A" stroke-opacity="0.1" stroke-width="1">
+                  <line x1="0" y1="120" x2="800" y2="120"/>
+                  <line x1="0" y1="240" x2="800" y2="240"/>
+                  <line x1="0" y1="360" x2="800" y2="360"/>
+                  <line x1="200" y1="0" x2="200" y2="480"/>
+                  <line x1="400" y1="0" x2="400" y2="480"/>
+                  <line x1="600" y1="0" x2="600" y2="480"/>
+                </g>
+
+                <!-- Stylized Continents Silhouette (Europe, North Africa, Middle East) in Warm Limestone -->
+                <!-- Europe -->
+                <path d="M260 155 L290 120 L335 105 L380 85 L435 95 L465 130 L440 165 L405 170 L385 190 L365 170 L335 182 L305 178 Z" fill="#FAF7F2" stroke="#C9BFA9" stroke-width="1.5"/>
+                <!-- UK -->
+                <path d="M282 110 L296 95 L308 112 L292 122 Z" fill="#FAF7F2" stroke="#C9BFA9" stroke-width="1.5"/>
+                <!-- North Africa -->
+                <path d="M245 215 L315 205 L375 212 L445 225 L485 235 L495 345 L415 395 L325 385 L255 320 Z" fill="#FAF7F2" stroke="#C9BFA9" stroke-width="1.5"/>
+                <!-- Arabian Peninsula / GCC -->
+                <path d="M495 235 L555 225 L625 255 L645 305 L585 340 L520 315 Z" fill="#FAF7F2" stroke="#C9BFA9" stroke-width="1.5"/>
+
+                <!-- Flight Corridors Radiating from Tunis (368, 212) -->
+                <!-- Tunis to London -->
+                <path d="M368 212 Q 315 155 296 112" stroke="#0E5A8A" stroke-width="2" class="flight-arc"/>
+                <!-- Tunis to Paris / Geneva -->
+                <path d="M368 212 Q 345 175 338 148" stroke="#0E5A8A" stroke-width="2" class="flight-arc"/>
+                <!-- Tunis to Milan -->
+                <path d="M368 212 Q 372 182 374 162" stroke="#1B74A8" stroke-width="1.8" class="flight-arc"/>
+                <!-- Tunis to Casablanca -->
+                <path d="M368 212 Q 320 218 275 226" stroke="#B8893A" stroke-width="1.8" class="flight-arc"/>
+                <!-- Tunis to Riyadh -->
+                <path d="M368 212 Q 465 245 552 276" stroke="#C26D3D" stroke-width="2" class="flight-arc"/>
+                <!-- Tunis to Kuwait -->
+                <path d="M368 212 Q 475 225 566 252" stroke="#C26D3D" stroke-width="1.8" class="flight-arc"/>
+                <!-- Tunis to Doha & Dubai -->
+                <path d="M368 212 Q 495 238 602 272" stroke="#0E5A8A" stroke-width="2.2" class="flight-arc"/>
+
+                <!-- Hub Nodes -->
+                <!-- London -->
+                <circle cx="296" cy="112" r="4.5" fill="#0E5A8A"/>
+                <text x="242" y="102" fill="#10253A" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">London</text>
+
+                <!-- Paris -->
+                <circle cx="338" cy="148" r="4" fill="#0E5A8A"/>
+                <text x="302" y="142" fill="#10253A" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans">Paris</text>
+
+                <!-- Milan -->
+                <circle cx="374" cy="162" r="4" fill="#1B74A8"/>
+                <text x="383" y="160" fill="#10253A" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans">Milan</text>
+
+                <!-- Casablanca -->
+                <circle cx="275" cy="226" r="4" fill="#B8893A"/>
+                <text x="210" y="242" fill="#10253A" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans">Casablanca</text>
+
+                <!-- Riyadh -->
+                <circle cx="552" cy="276" r="4.5" fill="#C26D3D"/>
+                <text x="518" y="294" fill="#10253A" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans">Riyadh</text>
+
+                <!-- Kuwait -->
+                <circle cx="566" cy="252" r="4" fill="#C26D3D"/>
+                <text x="562" y="242" fill="#10253A" font-size="10.5" font-weight="600" font-family="Plus Jakarta Sans">Kuwait</text>
+
+                <!-- Doha / Dubai -->
+                <circle cx="602" cy="272" r="5" fill="#0E5A8A"/>
+                <text x="612" y="276" fill="#10253A" font-size="11" font-weight="600" font-family="Plus Jakarta Sans">Doha • Dubai</text>
+
+                <!-- PRIMARY HQ: TUNIS -->
+                <circle cx="368" cy="212" r="14" fill="#C26D3D" fill-opacity="0.28" class="tunis-pulse"/>
+                <circle cx="368" cy="212" r="6.5" fill="#C26D3D" stroke="#FFFFFF" stroke-width="2"/>
+                <rect x="380" y="200" width="96" height="24" rx="12" fill="#10253A"/>
+                <text x="428" y="216" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700" font-family="Plus Jakarta Sans">TUNIS HQ</text>
+              </svg>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
+              <div class="p-3 rounded-xl bg-limestone border sand-border">
+                <span class="text-azure font-bold block">On-Site Retainers</span>
+                <span class="text-slateolive">Pre-Opening &amp; Audits</span>
+              </div>
+              <div class="p-3 rounded-xl bg-limestone border sand-border">
+                <span class="text-terracotta font-bold block">Remote Advisory</span>
+                <span class="text-slateolive">Menu &amp; P&amp;L Engineering</span>
+              </div>
+              <div class="p-3 rounded-xl bg-limestone border sand-border">
+                <span class="text-azure font-bold block">Brigade Training</span>
+                <span class="text-slateolive">Bilingual EN / FR / AR</span>
+              </div>
+              <div class="p-3 rounded-xl bg-limestone border sand-border">
+                <span class="text-terracotta font-bold block">Supplier Network</span>
+                <span class="text-slateolive">EU, MENA &amp; Tunisia</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. DIRECT CONTACT & CONSULTATION DESK ==================== -->
+  <section id="contact" class="py-24 sm:py-32 bg-travertine text-mednavy relative border-t sand-border ceramic-pattern">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        
+        <!-- Left: Direct Contact Details Card -->
+        <div class="lg:col-span-5 space-y-8 reveal">
+          <div class="space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="h-px w-10 bg-terracotta"></span>
+              <span class="text-xs uppercase tracking-[0.28em] text-terracotta font-semibold" data-i18n="cnt_eyebrow">Executive Desk</span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl font-semibold leading-[1.1] text-mednavy" data-i18n="cnt_title">
+              Initiate Your Project Consultation
+            </h2>
+            <p class="text-slateolive text-base leading-relaxed" data-i18n="cnt_subtitle">
+              Reach out directly to Chef Brini Saber to discuss concept development, restaurant turnaround, hotel pre-opening support, or menu engineering—in Tunisia or internationally.
+            </p>
+          </div>
+
+          <!-- Contact Information Cards -->
+          <div class="space-y-4">
+            <!-- Phone & WhatsApp -->
+            <div class="p-5 rounded-2xl bg-ivory border sand-border shadow-card-soft flex items-start justify-between gap-4">
+              <div>
+                <p class="text-xs uppercase tracking-[0.2em] text-azure font-bold mb-1">Direct Phone &amp; WhatsApp</p>
+                <a href="tel:+21698403767" class="font-serif text-2xl text-mednavy font-semibold hover:text-azure transition-colors block">+216 98 403 767</a>
+                <a href="https://wa.me/21698403767?text=Hello%20Chef%20Brini%20Saber,%20I%20would%20like%20to%20discuss%20a%20culinary%20consulting%20project." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-2 text-xs text-emerald-700 hover:text-emerald-600 font-semibold">
+                  <span>Message on WhatsApp →</span>
+                </a>
+              </div>
+              <button type="button" onclick="copyText('+216 98 403 767', 'Phone number copied to clipboard')" class="p-2.5 rounded-xl bg-limestone hover:bg-azure hover:text-white border sand-border text-mednavy transition-colors" title="Copy Phone Number">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Official Executive Email -->
+            <div class="p-5 rounded-2xl bg-ivory border sand-border shadow-card-soft space-y-3">
+              <p class="text-xs uppercase tracking-[0.2em] text-terracotta font-bold">Executive Email</p>
+              <div class="flex items-center justify-between gap-2">
+                <a href="mailto:chef@brinisaber.co.uk" class="text-sm sm:text-base text-mednavy font-semibold hover:text-azure transition-colors break-all">chef@brinisaber.co.uk</a>
+                <button type="button" onclick="copyText('chef@brinisaber.co.uk', 'Official email copied')" class="text-xs px-3 py-1.5 rounded-lg bg-limestone hover:bg-azure hover:text-white border sand-border text-mednavy font-semibold transition-colors shrink-0">Copy</button>
+              </div>
+            </div>
+
+            <!-- Headquarters & Official Domain -->
+            <div class="p-5 rounded-2xl bg-ivory border sand-border shadow-card-soft space-y-2">
+              <p class="text-xs uppercase tracking-[0.2em] text-azure font-bold">Headquarters &amp; Official Domain</p>
+              <p class="text-sm text-mednavy font-semibold">Tunis, Tunisia — Global Deployment Worldwide</p>
+              <p class="text-sm text-terracotta font-bold tracking-wide">www.brinisaber.co.uk</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Consultation Brief Form -->
+        <div class="lg:col-span-7 reveal">
+          <form id="consultation-form" onsubmit="handleConsultationSubmit(event)" class="rounded-3xl bg-ivory border sand-border p-8 sm:p-10 shadow-mediterranean space-y-6">
+            <div class="border-b sand-border pb-4">
+              <h3 class="font-serif text-2xl sm:text-3xl text-mednavy font-semibold" data-i18n="form_heading">Project Brief &amp; Inquiry</h3>
+              <p class="text-xs sm:text-sm text-slateolive mt-1" data-i18n="form_sub">Complete the details below to dispatch your inquiry directly to Chef Brini Saber.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="client-name" class="block text-xs uppercase tracking-[0.18em] text-mednavy/80 font-semibold mb-2">Full Name *</label>
+                <input type="text" id="client-name" required placeholder="e.g. Alexander Sterling" class="w-full px-4 py-3.5 rounded-xl bg-limestone border sand-border text-mednavy placeholder-slateolive/50 focus:outline-none focus:border-azure transition-colors text-sm" />
+              </div>
+              <div>
+                <label for="client-company" class="block text-xs uppercase tracking-[0.18em] text-mednavy/80 font-semibold mb-2">Company / Hospitality Group</label>
+                <input type="text" id="client-company" placeholder="e.g. Azure Coast Hotels" class="w-full px-4 py-3.5 rounded-xl bg-limestone border sand-border text-mednavy placeholder-slateolive/50 focus:outline-none focus:border-azure transition-colors text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="client-email" class="block text-xs uppercase tracking-[0.18em] text-mednavy/80 font-semibold mb-2">Email Address *</label>
+                <input type="email" id="client-email" required placeholder="name@company.com" class="w-full px-4 py-3.5 rounded-xl bg-limestone border sand-border text-mednavy placeholder-slateolive/50 focus:outline-none focus:border-azure transition-colors text-sm" />
+              </div>
+              <div>
+                <label for="client-location" class="block text-xs uppercase tracking-[0.18em] text-mednavy/80 font-semibold mb-2">Project Country / City *</label>
+                <input type="text" id="client-location" required placeholder="e.g. Tunis, London, Dubai, Riyadh" class="w-full px-4 py-3.5 rounded-xl bg-limestone border sand-border text-mednavy placeholder-slateolive/50 focus:outline-none focus:border-azure transition-colors text-sm" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="project-scope" class="block text-xs uppercase tracking-[0.18em] text-mednavy/80 font-semibold mb-2">Consulting Pillar</label>
+                <select id="project-scope" class="w-full px-4 py-3.5 rounded-xl bg-limestone border sand-border text-mednavy focus:outline-none focus:border-azure transition-colors text-sm">
+                  <option value="Concept Creation & Menu R&D">Concept Creation &amp; Menu R&amp;D</option>
+                  <option value="Kitchen Operations & P&L Optimization">Kitchen Operations &amp; P&amp;L Optimization</option>
+                  <option value="Pre-Opening & Turnkey Launch">Pre-Opening &amp; Turnkey Launch</option>
+                  <option value="High-Volume, Aviation & HACCP Audit">High-Volume, Aviation &amp; HACCP Audit</option>
+                  <option value="Executive Culinary Advisory Retainer">Executive Culinary Advisory Retainer</option>
+                </select>
+              </div>
+              <div>
+                <label for="project-timeline" class="block text-xs uppercase tracking-[0.18em] text-mednavy/80 font-semibold mb-2">Target Timeline</label>
+                <select id="project-timeline" class="w-full px-4 py-3.5 rounded-xl bg-limestone border sand-border text-mednavy focus:outline-none focus:border-azure transition-colors text-sm">
+                  <option value="Immediate (Within 30 Days)">Immediate (Within 30 Days)</option>
+                  <option value="Q1 / Q2 Upcoming Launch">1–3 Months</option>
+                  <option value="3–6 Months Pre-Opening">3–6 Months Pre-Opening</option>
+                  <option value="Exploratory / Strategic Inquiry">Exploratory / Strategic Inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="project-brief" class="block text-xs uppercase tracking-[0.18em] text-mednavy/80 font-semibold mb-2">Project Scope &amp; Objectives *</label>
+              <textarea id="project-brief" rows="4" required placeholder="Share details about your venue concept, seating capacity, cuisine direction, or operational objectives..." class="w-full px-4 py-3.5 rounded-xl bg-limestone border sand-border text-mednavy placeholder-slateolive/50 focus:outline-none focus:border-azure transition-colors text-sm"></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-2">
+              <button type="submit" class="px-8 py-4 rounded-full bg-azure hover:bg-mednavy text-white text-xs sm:text-sm uppercase tracking-[0.2em] font-semibold transition-all duration-300 shadow-azure-glow">
+                Dispatch Executive Brief
+              </button>
+              <span class="text-xs text-slateolive">Strict NDA confidentiality assured.</span>
+            </div>
+
+            <!-- Submission Confirmation Message Box -->
+            <div id="form-confirmation" class="hidden p-5 rounded-2xl bg-azure/10 border border-azure/30 text-mednavy space-y-2">
+              <p class="font-serif text-xl text-azure font-semibold">Executive Brief Prepared</p>
+              <p class="text-xs sm:text-sm text-mednavy/85 leading-relaxed">
+                Thank you. Your project brief has been formatted for <strong>chef@brinisaber.co.uk</strong>. If your mail client did not open automatically, you may also connect immediately via WhatsApp at <strong>+216 98 403 767</strong>.
+              </p>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. FOOTER ==================== -->
+  <footer class="bg-mednavy text-white border-t border-white/10 py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15 items-center">
+        
+        <!-- Brand Monogram (Crisp Ivory/White on Deep Mediterranean Navy) -->
+        <div class="md:col-span-4 space-y-4">
+          <div class="w-44 h-16">
+            <svg viewBox="0 0 360 175" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Concentric Lower Inner Arc Path (Center 180,83; Radius 52) -->
+                <path id="footer-crest-arc" d="M 129 94 A 52 52 0 0 0 231 94" />
+              </defs>
+              <path d="M 118 68 A 66 66 0 0 1 242 68" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 123 68 A 61 61 0 0 1 237 68" stroke="#7CC4FA" stroke-width="1.15" stroke-linecap="round"/>
+              <path d="M 118 98 A 66 66 0 0 0 242 98" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M 123 98 A 61 61 0 0 0 237 98" stroke="#7CC4FA" stroke-width="1.15" stroke-linecap="round"/>
+              <path d="M 22 87 C 20 82, 34 79, 64 83 C 96 87, 124 89, 152 81" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 205 85 C 228 76, 260 80, 294 84 C 322 87, 338 84, 336 78" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 152 81 C 166 71, 187 43, 185 27 C 184 19, 174 21, 168 35 C 160 54, 150 86, 153 102 C 155 111, 166 111, 173 101 C 179 92, 178 78, 169 78 C 162 78, 158 87, 165 93 C 172 98, 184 93, 193 82" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M 193 82 C 199 75, 203 69, 200 66 C 197 64, 191 69, 193 77 C 195 86, 204 96, 202 108 C 200 118, 188 122, 182 116 C 178 111, 184 102, 194 94 C 199 90, 203 87, 206 85" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <text fill="#7CC4FA" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="700" letter-spacing="3.2">
+                <textPath href="#footer-crest-arc" startOffset="50%" text-anchor="middle">CONSULTING</textPath>
+              </text>
+            </svg>
+          </div>
+          <p class="text-xs text-white/75 leading-relaxed max-w-xs">
+            Executive Culinary &amp; Hospitality Consulting. Headquartered in Tunis, Tunisia — delivering gastronomic &amp; operational excellence worldwide.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold">Navigation</p>
+          <ul class="space-y-2 text-xs text-white/80 uppercase tracking-[0.16em]">
+            <li><a href="#about" class="hover:text-amber-300 transition-colors">Executive Philosophy</a></li>
+            <li><a href="#services" class="hover:text-amber-300 transition-colors">Advisory Pillars</a></li>
+            <li><a href="#gallery" class="hover:text-amber-300 transition-colors">Haute Cuisine Portfolio</a></li>
+            <li><a href="#global-reach" class="hover:text-amber-300 transition-colors">Global Reach</a></li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact Summary -->
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs uppercase tracking-[0.22em] text-amber-300 font-semibold">Direct Credentials</p>
+          <p class="text-sm text-white font-semibold">www.brinisaber.co.uk</p>
+          <p class="text-xs text-white/80">Tunis, Tunisia • Worldwide Deployment</p>
+          <p class="text-xs text-white/80">Tel / WhatsApp: +216 98 403 767</p>
+          <p class="text-xs text-white/80">Email: chef@brinisaber.co.uk</p>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>© <span id="current-year"></span> Brini Saber Culinary Consulting (www.brinisaber.co.uk). All rights reserved.</p>
+        <p>Tunis • London • Dubai • Doha • Riyadh</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // Set current year dynamically
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // 1. Mobile Navigation Drawer
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden');
+      iconClose.classList.toggle('hidden');
+    }
+
+    // 2. Interactive Consulting Pillars Data & Switcher
+    const pillarsData = [
+      {
+        badge: "Bespoke Gastronomic Identity",
+        heading: "Concept Creation & Menu Engineering",
+        desc: "From Michelin-inspired fine dining rooms to contemporary bistros and luxury hotel lounges, we craft distinctive culinary identities backed by exact recipe costing, standardized plating bibles, and seasonal supplier sourcing.",
+        deliverables: [
+          "Bespoke À La Carte & Tasting Menu R&D",
+          "Gram-Accurate Recipe Cards & Costing",
+          "Visual Plating & Presentation Manuals",
+          "Allergen Matrix & Nutritional Profiling"
+        ],
+        kpi: "18%–26% Optimized Food Cost Target",
+        image: "https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        badge: "Margin & Brigade Efficiency",
+        heading: "Kitchen Operations & P&L Optimization",
+        desc: "Comprehensive diagnostic audits of existing restaurant and hotel kitchens to eliminate food waste, streamline prep workflows, renegotiate supplier yields, and elevate ticket-time consistency during peak covers.",
+        deliverables: [
+          "Full Food Cost & Yield Variance Audit",
+          "Butchery & Trim Zero-Waste Programs",
+          "Station Mise-en-Place & Pass SOPs",
+          "Executive Chef & Sous-Chef Coaching"
+        ],
+        kpi: "+8% to +14% Gross Operating Profit Lift",
+        image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        badge: "End-to-End Mobilization",
+        heading: "Pre-Opening & Turnkey Restaurant Launch",
+        desc: "Complete culinary project management from architectural kitchen CAD workflow review and equipment specification to brigade recruitment, supplier onboarding, soft-opening stress tests, and VIP launch execution.",
+        deliverables: [
+          "Back-of-House Ergonomic Flow & CAD Review",
+          "CAPEX Equipment & Smallwares Specification",
+          "Brigade Recruitment & Skill Assessment",
+          "30-Day Pre-Opening Training & Soft Launch"
+        ],
+        kpi: "On-Schedule, Zero-Friction Opening",
+        image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1200&q=85"
+      },
+      {
+        badge: "ISO 22000 & Aviation Precision",
+        heading: "High-Volume, Banquet & Aviation Catering",
+        desc: "Drawing upon direct leadership in international airline catering and 5-star banquet operations, we design scalable cold-chain production systems, HACCP compliance frameworks, and VIP first-class menus.",
+        deliverables: [
+          "HACCP & ISO 22000 Food Safety Architecture",
+          "Blast-Chilling & Cook-Chill Production SOPs",
+          "VIP First-Class & Private Jet Menu Design",
+          "High-Volume Banquet Plating Logistics"
+        ],
+        kpi: "100% International Hygiene Audit Compliance",
+        image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1200&q=85"
+      }
+    ];
+
+    function selectPillar(index) {
+      const data = pillarsData[index];
+      if (!data) return;
+
+      // Update Tab Styles for Sunlit Mediterranean Palette
+      document.querySelectorAll('.pillar-tab').forEach((tab, i) => {
+        const numSpan = tab.querySelector('span:first-child');
+        const titleSpan = tab.querySelector('span:last-child');
+        if (i === index) {
+          tab.classList.add('border-azure', 'bg-ivory', 'shadow-card-soft');
+          tab.classList.remove('sand-border', 'bg-ivory/60');
+          numSpan.classList.add('text-azure');
+          numSpan.classList.remove('text-slateolive');
+          titleSpan.classList.add('text-mednavy');
+          titleSpan.classList.remove('text-mednavy/75');
+        } else {
+          tab.classList.remove('border-azure', 'bg-ivory', 'shadow-card-soft');
+          tab.classList.add('sand-border', 'bg-ivory/60');
+          numSpan.classList.remove('text-azure');
+          numSpan.classList.add('text-slateolive');
+          titleSpan.classList.remove('text-mednavy');
+          titleSpan.classList.add('text-mednavy/75');
+        }
+      });
+
+      // Update Panel Content
+      document.getElementById('pillar-badge').textContent = data.badge;
+      document.getElementById('pillar-heading').textContent = data.heading;
+      document.getElementById('pillar-desc').textContent = data.desc;
+      document.getElementById('pillar-kpi').textContent = data.kpi;
+
+      const listEl = document.getElementById('pillar-deliverables');
+      listEl.innerHTML = data.deliverables
+        .map(item => `<li class="flex items-start gap-2.5"><span class="text-azure font-bold mt-0.5">✦</span><span>${item}</span></li>`)
+        .join('');
+
+      const imgEl = document.getElementById('pillar-image');
+      imgEl.style.opacity = '0.35';
+      setTimeout(() => {
+        imgEl.src = data.image;
+        imgEl.style.opacity = '1';
+      }, 180);
+    }
+
+    // 3. Culinary Gallery Filter
+    function filterGallery(category) {
+      document.querySelectorAll('.gallery-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.add('bg-azure', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-ivory', 'text-mednavy/80', 'sand-border');
+        } else {
+          btn.classList.remove('bg-azure', 'text-white', 'shadow-sm');
+          btn.classList.add('bg-ivory', 'text-mednavy/80', 'sand-border');
+        }
+      });
+
+      document.querySelectorAll('.gallery-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    // 4. Copy to Clipboard with Custom Toast Notification
+    function copyText(text, message) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        showToast('Copied: ' + text);
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const msgEl = document.getElementById('toast-message');
+      msgEl.textContent = msg;
+      banner.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        banner.classList.remove('translate-y-4', 'opacity-0');
+      });
+      setTimeout(() => {
+        banner.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => banner.classList.add('hidden'), 300);
+      }, 3000);
+    }
+
+    // 5. Consultation Form Submission
+    function handleConsultationSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('client-name').value.trim();
+      const company = document.getElementById('client-company').value.trim();
+      const email = document.getElementById('client-email').value.trim();
+      const location = document.getElementById('client-location').value.trim();
+      const scope = document.getElementById('project-scope').value;
+      const timeline = document.getElementById('project-timeline').value;
+      const brief = document.getElementById('project-brief').value.trim();
+
+      const subject = encodeURIComponent(`Culinary Consulting Inquiry: ${scope} — ${name}`);
+      const body = encodeURIComponent(
+        `Executive Consultation Brief (via www.brinisaber.co.uk)\n\n` +
+        `Client Name: ${name}\n` +
+        `Company / Group: ${company || 'N/A'}\n` +
+        `Client Email: ${email}\n` +
+        `Project Location: ${location}\n` +
+        `Advisory Pillar: ${scope}\n` +
+        `Target Timeline: ${timeline}\n\n` +
+        `Project Scope & Objectives:\n${brief}\n`
+      );
+
+      document.getElementById('form-confirmation').classList.remove('hidden');
+      showToast('Brief formatted for Chef Brini Saber');
+
+      window.location.href = `mailto:chef@brinisaber.co.uk?subject=${subject}&body=${body}`;
+    }
+
+    // 6. Bilingual EN / FR Content Dictionary
+    const translations = {
+      en: {
+        nav_about: "Philosophy",
+        nav_services: "Advisory Pillars",
+        nav_gallery: "Culinary Portfolio",
+        nav_global: "Global Reach",
+        nav_cta: "Book Consultation",
+        hero_eyebrow: "Headquartered in Tunis, Tunisia • Operating Worldwide",
+        hero_title: 'Executive Culinary &amp; <span class="italic font-normal text-med-gradient">Hospitality</span> Consulting',
+        hero_subtitle: "Partnering with luxury hotels, restaurant groups, and visionary investors across Europe, the Middle East, and Africa to engineer profitable dining concepts, Michelin-caliber menus, and turnkey kitchen operations.",
+        hero_cta_primary: "Schedule an Executive Consultation",
+        hero_cta_secondary: "Explore Advisory Pillars",
+        crest_role: "Founder & Principal Culinary Consultant",
+        stat_years: "Years Exp.",
+        stat_regions: "Continents",
+        stat_standards: "Standards",
+        about_eyebrow: "Executive Profile & Philosophy",
+        about_title: "Anchored in the Mediterranean. Deployed Across the Globe.",
+        about_quote: "“True culinary luxury balances Mediterranean soul and gastronomic artistry with disciplined P&L engineering.”",
+        srv_eyebrow: "Advisory & Turnkey Solutions",
+        srv_title: "Four Pillars of Culinary & Operational Mastery",
+        srv_subtitle: "Select an advisory pillar below to inspect our deliverables, commercial KPIs, and execution methodology.",
+        gal_eyebrow: "Signature Culinary Portfolio",
+        gal_title: "Haute Cuisine & Menu Engineering",
+        glob_eyebrow: "Strategic Crossroads",
+        glob_title: "Based in Tunis, Serving the World",
+        cnt_eyebrow: "Executive Desk",
+        cnt_title: "Initiate Your Project Consultation",
+        form_heading: "Project Brief & Inquiry"
+      },
+      fr: {
+        nav_about: "Philosophie",
+        nav_services: "Piliers de Conseil",
+        nav_gallery: "Portfolio Culinaire",
+        nav_global: "Portée Mondiale",
+        nav_cta: "Réserver un Conseil",
+        hero_eyebrow: "Basé à Tunis, Tunisie • Interventions Internationales",
+        hero_title: 'Conseil Exécutif en <span class="italic font-normal text-med-gradient">Gastronomie</span> &amp; Hôtellerie',
+        hero_subtitle: "Accompagnement des hôtels de luxe, groupes de restauration et investisseurs en Europe, au Moyen-Orient et en Afrique pour concevoir des concepts rentables, des cartes haute gastronomie et des opérations clés en main.",
+        hero_cta_primary: "Planifier une Consultation Exécutive",
+        hero_cta_secondary: "Découvrir nos Piliers",
+        crest_role: "Fondateur & Consultant Culinaire Principal",
+        stat_years: "Ans d'Exp.",
+        stat_regions: "Continents",
+        stat_standards: "Standards",
+        about_eyebrow: "Profil Exécutif & Philosophie",
+        about_title: "Ancré en Méditerranée. Déployé à Travers le Monde.",
+        about_quote: "« Le véritable luxe culinaire allie l'âme méditerranéenne et la précision gastronomique à une ingénierie financière rigoureuse. »",
+        srv_eyebrow: "Solutions Clés en Main",
+        srv_title: "Quatre Piliers de Maîtrise Culinaire & Opérationnelle",
+        srv_subtitle: "Sélectionnez un pilier ci-dessous pour découvrir nos livrables, nos indicateurs de rentabilité et notre méthodologie.",
+        gal_eyebrow: "Portfolio Culinaire Signature",
+        gal_title: "Haute Cuisine & Ingénierie de Carte",
+        glob_eyebrow: "Carrefour Stratégique",
+        glob_title: "Basé à Tunis, Au Service du Monde",
+        cnt_eyebrow: "Bureau Exécutif",
+        cnt_title: "Initiez Votre Projet de Conseil",
+        form_heading: "Brief & Demande de Consultation"
+      }
+    };
+
+    function setLanguage(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+
+      const btnEn = document.getElementById('lang-en');
+      const btnFr = document.getElementById('lang-fr');
+      if (lang === 'en') {
+        btnEn.className = "px-2.5 py-1 rounded-full bg-azure text-white transition-all";
+        btnFr.className = "px-2.5 py-1 rounded-full text-slateolive hover:text-mednavy transition-all";
+      } else {
+        btnFr.className = "px-2.5 py-1 rounded-full bg-azure text-white transition-all";
+        btnEn.className = "px-2.5 py-1 rounded-full text-slateolive hover:text-mednavy transition-all";
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      showToast(lang === 'fr' ? 'Langue : Français' : 'Language: English');
+    }
+
+    // 7. Scroll Reveal Observer
+    window.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
